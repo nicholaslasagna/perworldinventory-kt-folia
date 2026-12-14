@@ -100,7 +100,7 @@ class PlayerSerializerTest
         val json = JSONObject(map).toJSONString(JSONStyle.LT_COMPRESS)
 
         // then
-        val parsed = JSONParser(JSONParser.USE_INTEGER_STORAGE).parse(json) as JSONObject
+        val parsed = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH).parse(json) as JSONObject
         val result = SerializationHelper.deserialize(parsed) as PlayerProfile
         assertProfilesAreEqual(profile, result)
     }
