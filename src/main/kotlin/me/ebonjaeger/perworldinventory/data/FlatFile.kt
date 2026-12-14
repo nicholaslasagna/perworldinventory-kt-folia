@@ -84,7 +84,7 @@ class FlatFile @Inject constructor(@DataDirectory private val dataDirectory: Fil
             val key = location.world!!.name // The server will never provide a null world in a Location
 
             // Get any existing data
-            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE)
+            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH)
             FileReader(file).use { reader ->
                 val root = parser.parse(reader) as JSONObject
                 val locations = if (root.containsKey("locations"))
@@ -126,7 +126,7 @@ class FlatFile @Inject constructor(@DataDirectory private val dataDirectory: Fil
         }
 
         FileReader(file).use { reader ->
-            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE)
+            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH)
             val data = parser.parse(reader) as JSONObject
 
             return if (data.containsKey("==")) { // Data is from ConfigurationSerialization
@@ -149,7 +149,7 @@ class FlatFile @Inject constructor(@DataDirectory private val dataDirectory: Fil
         }
 
         FileReader(file).use {
-            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE)
+            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH)
             val data = parser.parse(it) as JSONObject
 
             return LocationSerializer.deserialize(data)
@@ -168,7 +168,7 @@ class FlatFile @Inject constructor(@DataDirectory private val dataDirectory: Fil
         }
 
         FileReader(file).use {
-            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE)
+            val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH)
             val root = parser.parse(it) as JSONObject
             if (!root.containsKey("locations"))
             {

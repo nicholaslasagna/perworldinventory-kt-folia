@@ -82,7 +82,7 @@ class MigrationTask (private val migrationService: MigrationService,
                 }
 
                 FileReader(file).use { reader -> // Read the old data from the file
-                    val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE)
+                    val parser = JSONParser(JSONParser.USE_INTEGER_STORAGE or JSONParser.LIMIT_JSON_DEPTH)
                     val data = parser.parse(reader) as JSONObject
 
                     if (data.containsKey("==")) { // This profile has already been migrated
